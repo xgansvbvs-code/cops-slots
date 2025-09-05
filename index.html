@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>КОКС · Копчи & Автоматы</title>
+  <meta name="color-scheme" content="light dark">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="brand">
+    <img src="assets/logo.svg" alt="КОКС" class="logo">
+    <div class="binfo">
+      <div class="btitle">КОКС · Копчи &amp; Автоматы</div>
+      <div class="bsub">Demo · no real money</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="hud">
+        <div>Баланс: <span id="coins">250</span></div>
+        <div>Ставка: <button id="minus" class="btn sm">–</button> <span id="bet">5</span> <button id="plus" class="btn sm">＋</button></div>
+      </div>
+
+      <div class="slot" aria-live="polite">
+        <div class="reel"><div class="cell">🍒</div></div>
+        <div class="reel"><div class="cell">🍋</div></div>
+        <div class="reel"><div class="cell">🔔</div></div>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="spin">СПИН</button>
+        <button class="btn ghost" id="auto">AUTO: OFF</button>
+        <button class="btn ghost" id="paytableBtn">Выплаты</button>
+      </div>
+
+      <div id="msg" class="msg"></div>
+
+      <div class="foot">
+        <label class="select">
+          Волатильность
+          <select id="vola">
+            <option value="low">низкая</option>
+            <option value="mid" selected>средняя</option>
+            <option value="high">высокая</option>
+          </select>
+        </label>
+        <button class="btn ghost" id="reset">Сбросить баланс</button>
+      </div>
+    </section>
+
+    <p class="note">18+. Только развлечение. Без ставок, без вывода. Брендинг: «КОКС».</p>
+  </main>
+
+  <!-- Paytable modal -->
+  <dialog id="paytable">
+    <h3>Таблица выплат</h3>
+    <table class="table">
+      <thead><tr><th>Комбинация</th><th>Коэффициент</th></tr></thead>
+      <tbody>
+        <tr><td>7️⃣7️⃣7️⃣</td><td>×20</td></tr>
+        <tr><td>⭐⭐⭐</td><td>×12</td></tr>
+        <tr><td>🔔🔔🔔</td><td>×8</td></tr>
+        <tr><td>🍇🍇🍇</td><td>×6</td></tr>
+        <tr><td>🍋🍋🍋</td><td>×4</td></tr>
+        <tr><td>🍒🍒🍒</td><td>×2</td></tr>
+        <tr><td>Любая пара</td><td>×1</td></tr>
+      </tbody>
+    </table>
+    <button class="btn" id="closePaytable">OK</button>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
